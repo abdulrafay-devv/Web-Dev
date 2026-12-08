@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Creative Bulb</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background:
+        radial-gradient(circle at center, #25254d 0%, #111122 40%, #070711 100%);
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    /* Bulb */
+    .bulb {
+      position: relative;
+      width: 170px;
+      height: 170px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #252538, #11111c);
+      border: 3px solid #44445d;
+      transition: all 0.5s ease;
+    }
+
+    /* Bulb glass highlight */
+    .bulb::before {
+      content: "";
+      position: absolute;
+      width: 45px;
+      height: 75px;
+      top: 25px;
+      left: 30px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      transform: rotate(25deg);
+      filter: blur(2px);
+    }
+
+    /* Glow when ON */
+    .bulb.on {
+      background: radial-gradient(
+        circle at 40% 35%,
+        #fffbd1,
+        #ffe85c 35%,
+        #ffc400 70%,
+        #ff9900
+      );
+
+      border-color: #fff3a1;
+
+      box-shadow:
+        0 0 20px #ffd000,
+        0 0 50px #ffc400,
+        0 0 100px #ffb700,
+        0 0 180px rgba(255, 174, 0, 0.6);
+
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        box-shadow:
+          0 0 20px #ffd000,
+          0 0 50px #ffc400,
+          0 0 100px #ffb700;
+      }
+
+      to {
+        box-shadow:
+          0 0 30px #fff000,
+          0 0 70px #ffc400,
+          0 0 130px #ff9900,
+          0 0 200px rgba(255, 174, 0, 0.5);
+      }
+    }
+
+    /* Bulb neck */
+    .neck {
+      width: 75px;
+      height: 35px;
+      margin: -5px auto 0;
+      background: #777;
+      border-radius: 0 0 15px 15px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Screw lines */
+    .neck::before,
+    .neck::after {
+      content: "";
+      position: absolute;
+      left: 5px;
+      right: 5px;
+      height: 4px;
+      background: #444;
+      border-radius: 5px;
+    }
+
+    .neck::before {
+      top: 10px;
+    }
+
+    .neck::after {
+      top: 22px;
+    }
+
+    /* Base */
+    .base {
+      width: 65px;
+      height: 35px;
+      margin: 0 auto;
+      background: linear-gradient(#555, #222);
+      border-radius: 0 0 12px 12px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Button */
+    button {
+      margin-top: 45px;
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+
+      background: linear-gradient(
+        135deg,
+        #6c5ce7,
+        #a855f7
+      );
+
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      letter-spacing: 1px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 20px rgba(108, 92, 231, 0.4),
+        inset 0 1px rgba(255, 255, 255, 0.3);
+
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-4px) scale(1.05);
+
+      box-shadow:
+        0 12px 30px rgba(168, 85, 247, 0.6),
+        0 0 20px rgba(168, 85, 247, 0.4);
+    }
+
+    button:active {
+      transform: scale(0.95);
+    }
+
+    button.on {
+      background: linear-gradient(
+        135deg,
+        #ffb300,
+        #ff6f00
+      );
+
+      box-shadow:
+        0 8px 25px rgba(255, 174, 0, 0.5),
+        0 0 25px rgba(255, 193, 7, 0.4);
+    }
+
+    /* Text */
+    .title {
+      margin-top: 30px;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .status {
+      margin-top: 8px;
+      color: #aaa;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .status.on {
+      color: #ffd000;
+      text-shadow: 0 0 10px #ffd000;
+    }
+  </style>
+</head>
+
+<body>
+
+<script>
+  // Main container
+  const container = document.createElement("div");
+  container.classList.add("container");
+
+  // Title
+  const title = document.createElement("div");
+  title.classList.add("title");
+  title.textContent = "SMART BULB 💡";
+
+  // Status text
+  const status = document.createElement("div");
+  status.classList.add("status");
+  status.textContent = "The bulb is OFF";
+
+  // Bulb
+  const bulb = document.createElement("div");
+  bulb.classList.add("bulb");
+
+  // Neck
+  const neck = document.createElement("div");
+  neck.classList.add("neck");
+
+  // Base
+  const base = document.createElement("div");
+  base.classList.add("base");
+
+  // Button
+  const button = document.createElement("button");
+  button.textContent = "💡 Turn ON";
+
+  // Add everything to container
+  container.appendChild(title);
+  container.appendChild(status);
+  container.appendChild(bulb);
+  container.appendChild(neck);
+  container.appendChild(base);
+  container.appendChild(button);
+
+  // Add container to body
+  document.body.appendChild(container);
+
+  // Button functionality
+  button.addEventListener("click", () => {
+
+    bulb.classList.toggle("on");
+    button.classList.toggle("on");
+    status.classList.toggle("on");
+
+    if (bulb.classList.contains("on")) {
+      button.textContent = "🌙 Turn OFF";
+      status.textContent = "The bulb is ON ✨";
+    } else {
+      button.textContent = "💡 Turn ON";
+      status.textContent = "The bulb is OFF";
+    }
+  });
+</script>
+
+</body>
+</html>
